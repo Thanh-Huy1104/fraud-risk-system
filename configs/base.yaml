@@ -1,0 +1,23 @@
+# configs/base.yaml
+project:
+  seed: 42
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  duckdb_path: "data/duckdb/fraud.duckdb"
+  models_dir: "models/artifacts"
+  metrics_dir: "models/metrics"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+
+dataset:
+  # We'll start with the classic Kaggle credit card fraud dataset (CSV).
+  # Put it in: data/raw/creditcard.csv
+  raw_csv: "data/raw/creditcard.csv"
+  label_col: "Class"
+
+split:
+  test_size: 0.20
+  val_size: 0.20
+  stratify: true

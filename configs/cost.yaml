@@ -1,0 +1,7 @@
+# configs/costs.yaml
+# Cost model for decisioning / profit curve
+# Adjust later; these are placeholders to make the pipeline concrete.
+
+costs:
+  false_negative_cost: 200.0   # letting fraud through
+  false_positive_cost: 10.0    # blocking legit user / friction
