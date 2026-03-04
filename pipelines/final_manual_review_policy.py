@@ -1,6 +1,6 @@
 import duckdb
-import numpy as np
 import lightgbm as lgb
+import numpy as np
 
 DB_PATH = "data/duckdb/fraud.duckdb"
 

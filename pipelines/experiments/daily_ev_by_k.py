@@ -1,6 +1,6 @@
 import duckdb
-import numpy as np
 import lightgbm as lgb
+import numpy as np
 
 DB_PATH = "data/duckdb/fraud.duckdb"
 LABEL = "Class"
@@ -62,7 +62,7 @@ def main():
         callbacks=[lgb.early_stopping(100, verbose=False)],
     )
 
-    scores_all = model.predict_proba(df_all[FEATURES])[:, 1]
+    scores_all = model.predict_proba(df_all[FEATURES])[:, 1]  # pyright: ignore[reportIndexIssue, reportCallIssue, reportArgumentType]
     y_all = df_all[LABEL].astype(int).to_numpy()
     day_bucket = (df_all["Time"].to_numpy() // SECONDS_IN_DAY).astype(int)
 
@@ -84,7 +84,7 @@ def main():
                 best = {"k": k, "ev": ev, "tp": tp, "fp": fp, "fn": fn}
             print(f"  Top-{k:<5d} EV={ev:<8.0f} tp={tp:<4d} fp={fp:<5d} fn={fn:<4d}")
 
-        print(f"  -> Best K: {best['k']}  EV={best['ev']:.0f}  tp={best['tp']} fp={best['fp']} fn={best['fn']}")
+        print(f"  -> Best K: {best['k']}  EV={best['ev']:.0f}  tp={best['tp']} fp={best['fp']} fn={best['fn']}")  # pyright: ignore[reportOptionalSubscript]
 
 if __name__ == "__main__":
     main()
